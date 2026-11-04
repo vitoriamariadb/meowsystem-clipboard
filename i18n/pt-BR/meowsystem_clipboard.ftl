@@ -12,3 +12,4 @@ unique_session = Apagar o histórico ao sair
 unknown_mime_types_title = Tipos MIME
 number_of_entries = Número de itens
 data_control_missing = O compositor não oferece o protocolo de área de transferência (data control)
+tooltip = Copiados

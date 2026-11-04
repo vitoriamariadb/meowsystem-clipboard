@@ -29,6 +29,7 @@ pub enum AppMsg {
     #[expect(dead_code)]
     LinkClicked(markdown::Uri),
     Nothing,
+    Surface(cosmic::surface::Action),
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Copy)]

@@ -593,6 +593,11 @@ impl<Db: DbTrait + 'static> cosmic::Application for AppState<Db> {
                 }
             }
             AppMsg::Nothing => {}
+            AppMsg::Surface(acao) => {
+                return cosmic::task::message(cosmic::Action::Cosmic(cosmic::app::Action::Surface(
+                    acao,
+                )));
+            }
         }
         Task::none()
     }
@@ -605,8 +610,17 @@ impl<Db: DbTrait + 'static> cosmic::Application for AppState<Db> {
         )
         .on_press(AppMsg::TogglePopup);
 
-        MouseArea::new(icon)
-            .on_right_release(AppMsg::ToggleQuickSettings)
+        let botao = MouseArea::new(icon).on_right_release(AppMsg::ToggleQuickSettings);
+
+        self.core
+            .applet
+            .applet_tooltip(
+                botao,
+                crate::fl!("tooltip"),
+                self.popup.is_some(),
+                AppMsg::Surface,
+                None,
+            )
             .into()
     }
 

@@ -594,9 +594,7 @@ impl<Db: DbTrait + 'static> cosmic::Application for AppState<Db> {
             }
             AppMsg::Nothing => {}
             AppMsg::Surface(acao) => {
-                return cosmic::task::message(cosmic::Action::Cosmic(cosmic::app::Action::Surface(
-                    acao,
-                )));
+                return cosmic::surface::surface_task(acao);
             }
         }
         Task::none()

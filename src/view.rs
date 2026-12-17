@@ -15,7 +15,7 @@ use cosmic::{
     widget::{
         self, Column, Id, Row,
         button::{self},
-        container, image, scrollable, space, text, text_input, toggler,
+        container, image, space, text, text_input, toggler,
     },
 };
 use itertools::Itertools;
@@ -192,16 +192,14 @@ impl<Db: DbTrait> AppState<Db> {
                     })
                     .collect();
 
+                let barra = Scrollbar::new().scroller_width(8).width(0).padding(0);
                 if self.config.horizontal {
                     let column = widget::row::with_children(entries_view)
                         .spacing(8)
                         .width(Length::Shrink)
                         .apply(Element::from);
 
-                    Scrollable::with_direction(column, Direction::Horizontal(Scrollbar::new()))
-                        .scroller_width(8)
-                        .scrollbar_width(0)
-                        .scrollbar_padding(0)
+                    Scrollable::with_direction(column, Direction::Horizontal(barra))
                         // .id(SCROLLABLE_ID.clone())
                         .apply(Element::from)
                 } else {
@@ -209,10 +207,7 @@ impl<Db: DbTrait> AppState<Db> {
                         .spacing(8)
                         .padding(padding::right(8));
 
-                    scrollable(column)
-                        .scroller_width(8)
-                        .scrollbar_width(0)
-                        .scrollbar_padding(0)
+                    Scrollable::with_direction(column, Direction::Vertical(barra))
                         .class(cosmic::theme::iced::Scrollable::Minimal)
                         // .id(SCROLLABLE_ID.clone())
                         .into()
